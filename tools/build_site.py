@@ -93,4 +93,11 @@ home_fp = os.path.join(DST, "index.html"); home = open(home_fp, encoding="utf-8"
 if m and 'id="footer-widgets"' not in home:
     home = home.replace('<div id="footer">', m.group(0).strip() + '\n\t\t<div id="footer">', 1)
     open(home_fp, "w", encoding="utf-8").write(home)
+# Bio pages: tag paragraphs that hold only a certification badge so CSS can lay them out as tiles
+import glob as _glob
+for fp in _glob.glob(os.path.join(DST, "who-is-crc/team-crc/bio-*/index.html")) + _glob.glob(os.path.join(DST, "bio-*/index.html")):
+    t = open(fp, encoding="utf-8").read()
+    t = re.sub(r'<p>(\s*(?:<a [^>]*>\s*)?<img (?![^>]*width="100" height="150")[^>]*class="[^"]*alignleft[^"]*"[^>]*>\s*(?:</a>\s*)?)</p>', r'<p class="crc-cert">\1</p>', t)
+    t = re.sub(r'\n?<p>&nbsp;</p>', '', t)  # empty spacer paragraphs break the badge rows
+    open(fp, "w", encoding="utf-8").write(t)
 print("missing:", sorted(missing))

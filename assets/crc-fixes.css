@@ -96,3 +96,41 @@ ul#top-menu > li.current_page_item > a, ul#top-menu > li.current-menu-item > a, 
 
 /* Home footer block: line up with the 50px-inset home content above it */
 @media (min-width: 961px) { body[data-page="home"] #footer-widgets #widgets-wrapper { padding-left: 50px; } }
+
+/* Bio pages: certification badges as equal-size tiles in a wrapping row (p.crc-cert is added by tools/build_site.py). */
+body[data-page^="who-is-crc/team-crc/bio-"] .entry p.crc-cert,
+body[data-page^="bio-"] .entry p.crc-cert {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 150px;
+  height: 100px;
+  margin: 0 10px 12px 0;
+  padding: 10px;
+  vertical-align: top;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+body[data-page^="who-is-crc/team-crc/bio-"] .entry p.crc-cert a,
+body[data-page^="bio-"] .entry p.crc-cert a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+body[data-page^="who-is-crc/team-crc/bio-"] .entry p.crc-cert img,
+body[data-page^="bio-"] .entry p.crc-cert img {
+  float: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
