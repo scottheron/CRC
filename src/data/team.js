@@ -77,7 +77,7 @@ const TEAM = [
     "name": "Daniel G.",
     "title": "Tech",
     "photo": "images/team/Daniel-new.jpg",
-    "bioSlug": null
+    "bioSlug": "bio-daniel-gleason"
   },
   {
     "name": "Scott H.",
