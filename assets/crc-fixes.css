@@ -1,0 +1,39 @@
+/* CRC Technologies static copy: alignment fixes, loaded after the theme CSS. */
+img { max-width: 100%; height: auto; }
+
+/* Slider: inset the slide to the same 50px content edge as the logo and page content */
+#featured .slides > li { box-sizing: border-box; padding: 0 50px; }
+#featured .slides > li .description { width: 400px; }
+#controllers { text-align: center; }
+#controllers a { float: none !important; display: inline-block; }
+
+/* Home contact tab: contact info and remote access side by side, top-aligned; map spans the column */
+#service_contact_us .content-area { position: relative; }
+#service_contact_us table { width: 100% !important; height: auto !important; float: none; margin: 0 0 16px; }
+#service_contact_us td { height: auto !important; vertical-align: top; }
+#service_contact_us td:nth-child(2) { width: 34% !important; text-align: left !important; }
+#service_contact_us td:nth-child(3):empty { display: none; }
+#service_contact_us iframe { width: 100%; display: block; }
+#main-area .readmore { position: static !important; float: none !important; display: inline-block; margin-top: 8px; }
+
+/* Team page: uniform 4-column photo grid with equal-height cards */
+body[data-page="who-is-crc/team-crc"] .entry table { display: block; width: 100% !important; height: auto !important; float: none; }
+body[data-page="who-is-crc/team-crc"] .entry tbody { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 10px; }
+body[data-page="who-is-crc/team-crc"] .entry tr { display: contents; }
+body[data-page="who-is-crc/team-crc"] .entry td { display: flex; justify-content: center; width: auto !important; height: auto !important; padding: 0 !important; }
+body[data-page="who-is-crc/team-crc"] .entry td:not(:has(img)) { display: none; }
+body[data-page="who-is-crc/team-crc"] .wp-caption { margin: 0 auto !important; width: 120px !important; }
+body[data-page="who-is-crc/team-crc"] .wp-caption img { width: 100px; height: 150px; object-fit: cover; display: block; margin: 0 auto; }
+body[data-page="who-is-crc/team-crc"] .wp-caption-text { min-height: 3.2em; line-height: 1.3; margin-top: 6px; }
+
+/* Services page: three equal columns, top-aligned, bullets inside the column */
+body[data-page="services"] .entry table { table-layout: fixed; width: 100%; }
+body[data-page="services"] .entry td { width: 33.33% !important; vertical-align: top; }
+body[data-page="services"] .entry td ul { margin-left: 0; padding-left: 1.2em; }
+
+/* Inline images next to text: keep them aligned and spaced */
+.entry img.alignleft, .wp-caption.alignleft { margin: 4px 18px 10px 0; }
+.entry img.alignright, .wp-caption.alignright { margin: 4px 0 10px 18px; }
+.entry img.aligncenter { display: block; margin-left: auto; margin-right: auto; }
+body[data-page="services"] .entry td, body[data-page="services"] .entry th { text-align: left !important; padding: 0 10px !important; }
+body[data-page="services"] .entry td p { margin-left: 0 !important; padding-left: 0 !important; }

@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Turn the wget mirror of crctechs.com into a self-contained static copy in /workspace/crc."""
+import os, re, shutil, subprocess, urllib.parse, posixpath
+SRC = "/workspace/crc-src/mirror/www.crctechs.com"
+DST = "/workspace/crc"
+UA = "Mozilla/5.0"
+
+for name in os.listdir(DST):
+    if name not in (".git", "README.md", "assets"):
+        p = os.path.join(DST, name); shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
+for name in os.listdir(SRC):
+    s, d = os.path.join(SRC, name), os.path.join(DST, name)
+    shutil.copytree(s, d) if os.path.isdir(s) else shutil.copy2(s, d)
+
+ABS = re.compile(r"https?://(?:www\.)?crctechs\.com(/[^\"'\s)<>]*)?")
+SKIP = re.compile(r"^/(feed|comments/feed|wp-json|xmlrpc\.php|wp-login|wp-admin)|/feed/?$")
+missing = set()
+
+def local_for(path):
+    """map a site path to a file in DST, downloading assets if needed; returns site path or None"""
+    path = urllib.parse.unquote(path.split("#")[0].split("?")[0]) or "/"
+    if SKIP.search(path): return None
+    if path.endswith("/"): f = path + "index.html"
+    elif "." not in posixpath.basename(path): f = path + "/index.html"
+    else: f = path
+    full = DST + f
+    if not os.path.exists(full):
+        if f.endswith("index.html"): return None
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        r = subprocess.run(["curl", "-sfL", "-A", UA, "-o", full, "https://www.crctechs.com" + urllib.parse.quote(path)])
+        if r.returncode: missing.add(path); return None
+    return f
+
+def rel(from_file, target):
+    return posixpath.relpath(target, posixpath.dirname(from_file))
+
+STRIP = [
+    r"<link[^>]+(wp-json|xmlrpc|EditURI|wlwmanifest|/feed/|shortlink|alternate)[^>]*>\s*",
+    r"<script[^>]*>\s*window\._wpemojiSettings.*?</script>\s*",
+    r"<script[^>]*wp-emoji[^>]*></script>\s*",
+    r"<style[^>]*id=['\"]wp-emoji-styles[^>]*>.*?</style>\s*",
+    r"<figure class=\"wp-block-image[^\"]*\"><img[^>]+src=\"blob:[^\"]*\"[^>]*/?></figure>\s*",
+    r"<!--\[if[^\]]*IE[^\]]*\]>.*?<!\[endif\]-->\s*",
+]
+
+for root, _, files in os.walk(DST):
+    if "/.git" in root: continue
+    for fn in files:
+        if not fn.endswith((".html", ".css")): continue
+        fp = os.path.join(root, fn); site = fp[len(DST):]
+        t = open(fp, encoding="utf-8", errors="replace").read()
+        if fn.endswith(".html"):
+            for pat in STRIP: t = re.sub(pat, "", t, flags=re.S | re.I)
+        def sub(m):
+            path = m.group(1) or "/"
+            frag = "#" + path.split("#", 1)[1] if "#" in path else ""
+            tgt = local_for(path)
+            if not tgt: return m.group(0)
+            r = rel(site, tgt)
+            if r.endswith("index.html") and fn.endswith(".html"): r = r[:-10] or "./"
+            return r + frag
+        t = ABS.sub(sub, t)
+        if fn.endswith(".html"):
+            # wget's "index.html" links -> folder links, and hook in our fixes stylesheet last
+            t = re.sub(r'(href=")((?:\.\./)*[^":]*?)index\.html(#[^"]*)?"', lambda m: f'{m.group(1)}{m.group(2) or "./"}{m.group(3) or ""}"', t)
+            css = rel(site, "/assets/crc-fixes.css")
+            t = t.replace("</head>", f'<link rel="stylesheet" href="{css}" />\n</head>', 1)
+            t = re.sub(r"<body([^>]*)>", lambda m: f'<body{m.group(1)} data-page="{site.strip("/").replace("/index.html","") or "home"}">'.replace('data-page="index.html"','data-page="home"'), t, count=1)
+        open(fp, "w", encoding="utf-8").write(t)
+print("missing:", sorted(missing))
