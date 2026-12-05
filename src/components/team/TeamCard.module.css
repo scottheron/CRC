@@ -32,3 +32,26 @@
   font-weight: bold;
   color: #444;
 }
+
+.link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.linked {
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.linked:hover,
+.linked:focus-within {
+  border-color: #1b2a9c;
+  box-shadow: 0 1px 4px rgba(27, 42, 156, 0.25);
+}
+
+.caption .more {
+  margin-top: 3px;
+  color: #1b2a9c;
+  text-decoration: underline;
+}
