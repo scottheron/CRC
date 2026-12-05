@@ -5,6 +5,8 @@ img { max-width: 100%; height: auto; }
 @media (min-width: 961px) {
   #featured .slides > li { box-sizing: border-box; padding: 0 50px; }
   #featured .slides > li .description { width: 400px; }
+  /* slightly smaller titles so two-word captions like "Managed Services" stay on one line in the narrower column */
+  #featured .slides > li .description h2.title { font-size: 52px; }
 }
 #controllers { text-align: center; }
 #controllers a { float: none !important; display: inline-block; }
@@ -91,3 +93,6 @@ ul#top-menu > li.current_page_item, ul#top-menu > li.current-menu-item, ul#top-m
 ul#top-menu > li.current_page_item > a, ul#top-menu > li.current-menu-item > a, ul#top-menu > li.current_page_parent > a {
   background: none !important; color: #1b2a9c !important; text-shadow: 1px 1px 1px #fff !important; padding: 0 0 0 5px !important; height: auto; line-height: 27px; box-shadow: inset 0 -2px 0 #1b2a9c;
 }
+
+/* Home footer block: line up with the 50px-inset home content above it */
+@media (min-width: 961px) { body[data-page="home"] #footer-widgets #widgets-wrapper { padding-left: 50px; } }
