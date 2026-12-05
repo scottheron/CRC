@@ -1,14 +1,19 @@
 import { useNavigate } from 'react-router-dom'
 import styles from './RichText.module.css'
+import CertBadges from './CertBadges'
+import { extractCertBadges } from './certBadges'
 
 const isInternal = (href) => href && href.startsWith('/') && !href.startsWith('//') && !href.startsWith('/images/')
 
 /**
  * Renders HTML produced from the markdown files in src/content. Clicks on
  * internal links are handed to the router so they don't reload the page.
+ * Certification badge grids are lifted into the CertBadges component so
+ * they can show an expanding preview popover.
  */
 export default function RichText({ html, className = '' }) {
   const navigate = useNavigate()
+  const { html: rest, badges } = extractCertBadges(html)
 
   const onClick = (event) => {
     const link = event.target.closest('a')
@@ -21,7 +26,16 @@ export default function RichText({ html, className = '' }) {
     }
   }
 
+  if (!badges) {
+    return (
+      <div className={`${styles.prose} ${className}`} onClick={onClick} dangerouslySetInnerHTML={{ __html: html }} />
+    )
+  }
+
   return (
-    <div className={`${styles.prose} ${className}`} onClick={onClick} dangerouslySetInnerHTML={{ __html: html }} />
+    <div className={`${styles.prose} ${className}`} onClick={onClick}>
+      <div dangerouslySetInnerHTML={{ __html: rest }} />
+      <CertBadges badges={badges} />
+    </div>
   )
 }
