@@ -4,7 +4,7 @@ import styles from './AssociatesTable.module.css'
 /** Associates and Partners: company, field, contact and phone. Rows stack into cards on phones. */
 export default function AssociatesTable() {
   return (
-    <table className={styles.table}>
+    <table className={styles.table} data-testid="partners-table">
       <thead className="visually-hidden">
         <tr>
           <th scope="col">Company</th>
@@ -15,7 +15,7 @@ export default function AssociatesTable() {
       </thead>
       <tbody>
         {associates.map((associate) => (
-          <tr key={associate.name}>
+          <tr key={associate.name} data-testid="partner-row">
             <td>
               {associate.url ? (
                 <a href={associate.url} target="_blank" rel="noopener noreferrer">

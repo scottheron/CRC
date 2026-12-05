@@ -6,7 +6,7 @@ export default function Entry({ title, meta, children }) {
   useDocumentTitle(title)
   return (
     <article className={styles.entry}>
-      <h1 className={styles.title}>{title}</h1>
+      <h1 className={styles.title} data-testid="page-title">{title}</h1>
       {meta}
       {children}
     </article>

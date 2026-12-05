@@ -15,7 +15,7 @@ export default function SearchBox() {
   }
 
   return (
-    <form className={styles.form} role="search" onSubmit={onSubmit}>
+    <form className={styles.form} role="search" onSubmit={onSubmit} data-testid="site-search">
       <label htmlFor="site-search" className="visually-hidden">
         Search this site
       </label>
@@ -26,6 +26,7 @@ export default function SearchBox() {
         placeholder="search this site..."
         value={query}
         onChange={(event) => setQuery(event.target.value)}
+        data-testid="site-search-input"
       />
       <button type="submit" className={styles.button}>
         <img src={searchIcon} width="15" height="15" alt="Search" />

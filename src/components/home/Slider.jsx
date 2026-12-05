@@ -18,7 +18,7 @@ export default function Slider() {
   }, [paused])
 
   return (
-    <section className={styles.featured} aria-roledescription="carousel" aria-label="Featured">
+    <section className={styles.featured} aria-roledescription="carousel" aria-label="Featured" data-testid="home-slider">
       <div className="container">
         <ul className={styles.slides} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
           {slides.map((slide, i) => (
@@ -28,10 +28,16 @@ export default function Slider() {
               aria-hidden={i !== active}
             >
               <Link to={slide.to} className={styles.image} tabIndex={i === active ? 0 : -1}>
-                <img src={slide.image} alt={slide.alt} width="441" height="269" />
+                <img
+                  src={slide.image}
+                  alt={slide.alt}
+                  width="441"
+                  height="269"
+                  {...(i === active ? { 'data-testid': 'slide-image' } : {})}
+                />
                 <span className={styles.overlay} />
               </Link>
-              <div className={styles.description}>
+              <div className={styles.description} {...(i === active ? { 'data-testid': 'slide-caption' } : {})}>
                 <h2 className={styles.title}>
                   <Link to={slide.to} tabIndex={i === active ? 0 : -1}>
                     <Parts parts={slide.title} />
@@ -44,7 +50,7 @@ export default function Slider() {
             </li>
           ))}
         </ul>
-        <div className={styles.controllers}>
+        <div className={styles.controllers} data-testid="slider-pager">
           {slides.map((slide, i) => (
             <button
               key={slide.to}

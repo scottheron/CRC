@@ -7,13 +7,14 @@ import styles from './Nav.module.css'
 export default function Nav() {
   const { pathname } = useLocation()
   return (
-    <nav className={styles.nav} aria-label="Main">
+    <nav className={styles.nav} aria-label="Main" data-testid="main-nav">
       <ul className={styles.menu}>
         {nav.map((item) => (
           <li key={item.path} className={styles.item}>
             <NavLink
               to={item.path}
               className={isNavItemActive(item, pathname) ? `${styles.link} ${styles.current}` : styles.link}
+              data-testid="nav-item"
             >
               {item.label}
             </NavLink>

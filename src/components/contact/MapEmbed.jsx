@@ -8,6 +8,7 @@ export default function MapEmbed() {
       src={contact.mapEmbedUrl}
       title={`Map of ${contact.company}`}
       loading="lazy"
+      data-testid="map"
       referrerPolicy="no-referrer-when-downgrade"
       allowFullScreen
     />

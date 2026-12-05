@@ -6,9 +6,9 @@ import styles from './ContactBlock.module.css'
 export default function ContactBlock() {
   const { email, mainNumber, phones, fax, address, mapUrl, remoteAccessUrl } = contact
   return (
-    <div className={styles.block}>
+    <div className={styles.block} data-testid="contact-block">
       <div className={styles.row}>
-        <ul className={styles.details}>
+        <ul className={styles.details} data-testid="contact-details">
           <li>
             Email: <a href={`mailto:${email}`}>{email}</a>
           </li>
@@ -25,7 +25,7 @@ export default function ContactBlock() {
             </a>
           </li>
         </ul>
-        <p className={styles.remote}>
+        <p className={styles.remote} data-testid="remote-access">
           <span className={styles.remoteLabel}>Remote Access:</span>
           <br />
           <a href={remoteAccessUrl} target="_blank" rel="noopener noreferrer">

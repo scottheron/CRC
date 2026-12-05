@@ -21,7 +21,7 @@ export default function ArchivePage({ type }) {
   const visible = all.slice((page - 1) * archive.pageSize, page * archive.pageSize)
   return (
     <PageLayout>
-      <h1 className="visually-hidden">{subject.name}</h1>
+      <h1 className="visually-hidden" data-testid="page-title">{subject.name}</h1>
       <PostList posts={visible} />
       <Pagination basePath={archive.basePath(slug)} page={page} pageCount={pageCount} />
     </PageLayout>

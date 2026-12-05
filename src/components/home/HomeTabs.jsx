@@ -20,7 +20,7 @@ export default function HomeTabs() {
   return (
     <section className={styles.mainArea}>
       <div className={`container ${styles.services}`}>
-        <div className={styles.tabs} role="tablist" aria-label="About CRC">
+        <div className={styles.tabs} role="tablist" aria-label="About CRC" data-testid="home-tabs">
           {homeTabs.map((tab) => (
             <button
               key={tab.id}
@@ -30,6 +30,7 @@ export default function HomeTabs() {
               aria-selected={tab.id === activeId}
               aria-controls={`panel-${tab.id}`}
               className={tab.id === activeId ? `${styles.tab} ${styles.activeTab}` : styles.tab}
+              data-testid={tab.id === 'your-it-department' ? 'home-tab-team' : 'home-tab'}
               onClick={() => setActiveId(tab.id)}
             >
               <strong>{tab.label}</strong>
@@ -49,7 +50,7 @@ export default function HomeTabs() {
           >
             <h3 className={styles.panelTitle}>{tab.title}</h3>
             <Panel panel={tab.panel} />
-            <ReadMore to={tab.readMore} />
+            <ReadMore to={tab.readMore} testId={tab.panel === 'contact' ? 'contact-cta' : undefined} />
           </div>
         ))}
       </div>

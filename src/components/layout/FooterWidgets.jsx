@@ -6,7 +6,7 @@ export default function FooterWidgets({ isHome }) {
   return (
     <aside className={`${styles.band} ${isHome ? styles.home : ''}`}>
       <div className={`container ${styles.wrapper}`}>
-        <section className={styles.widget}>
+        <section className={styles.widget} data-testid="footer-company">
           <CompanyAddress headingClassName={styles.title} />
         </section>
       </div>

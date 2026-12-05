@@ -16,6 +16,7 @@ export default function MobileNav() {
         type="button"
         className={styles.toggle}
         aria-expanded={open}
+        data-testid="mobile-menu-toggle"
         onClick={() => setOpenPath(open ? null : pathname)}
       >
         navigation menu
