@@ -103,6 +103,8 @@ for fp in _glob.glob(os.path.join(DST, "who-is-crc/team-crc/bio-*/index.html")) 
     def _sharp(m):
         tag = re.sub(r'\s(?:srcset|sizes)="[^"]*"', '', m.group(0))
         return re.sub(r'-\d+x\d+(\.(?:jpe?g|png|gif))', r'\1', tag)
-    t = re.sub(r'<p class="crc-cert">.*?</p>', _sharp, t, flags=re.S)  # empty spacer paragraphs break the badge rows
+    t = re.sub(r'<p class="crc-cert">.*?</p>', _sharp, t, flags=re.S)
+    if 'crc-cert-clear' not in t:  # start the badge rows below the floated headshot
+        t = t.replace('<p class="crc-cert">', '<div class="crc-cert-clear"></div><p class="crc-cert">', 1)  # empty spacer paragraphs break the badge rows
     open(fp, "w", encoding="utf-8").write(t)
 print("missing:", sorted(missing))
