@@ -104,6 +104,16 @@ for fp in _glob.glob(os.path.join(DST, "who-is-crc/team-crc/bio-*/index.html")) 
         tag = re.sub(r'\s(?:srcset|sizes)="[^"]*"', '', m.group(0))
         return re.sub(r'-\d+x\d+(\.(?:jpe?g|png|gif))', r'\1', tag)
     t = re.sub(r'<p class="crc-cert">.*?</p>', _sharp, t, flags=re.S)
+    # real certification names as alt text (the popover caption uses it)
+    _ALT = {"MCTS_2013rgb_1078_1079_1309": "Microsoft Certified Technology Specialist (MCTS)", "MCTS_2013rgb_1078_1079": "Microsoft Certified Technology Specialist (MCTS)",
+            "MCITP_2013rgb_1084": "Microsoft Certified IT Professional (MCITP)", "ccna_routerswitching_med": "Cisco CCNA Routing and Switching",
+            "Network+Certified": "CompTIA Network+ Certified", "Security+_Certified": "CompTIA Security+ Certified", "A+_Certified": "CompTIA A+ Certified",
+            "CED_RNS_Logo_RGB": "CEDIA Residential Networking Specialist", "CEH-logo": "Certified Ethical Hacker (CEH)"}
+    def _alt(m):
+        tag = m.group(0); src = re.search(r'src="[^"]*/([^"/]+)\.(?:jpe?g|png|gif)"', tag)
+        name = _ALT.get(src.group(1)) if src else None
+        return re.sub(r'alt="[^"]*"', f'alt="{name}"', tag) if name else tag
+    t = re.sub(r'<p class="crc-cert">.*?</p>', lambda m: re.sub(r'<img [^>]*>', _alt, m.group(0)), t, flags=re.S)
     if 'crc-cert-clear' not in t:  # start the badge rows below the floated headshot
         t = t.replace('<p class="crc-cert">', '<div class="crc-cert-clear"></div><p class="crc-cert">', 1)  # empty spacer paragraphs break the badge rows
     # popover script for certification badge tiles
