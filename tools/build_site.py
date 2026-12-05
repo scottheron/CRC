@@ -106,5 +106,10 @@ for fp in _glob.glob(os.path.join(DST, "who-is-crc/team-crc/bio-*/index.html")) 
     t = re.sub(r'<p class="crc-cert">.*?</p>', _sharp, t, flags=re.S)
     if 'crc-cert-clear' not in t:  # start the badge rows below the floated headshot
         t = t.replace('<p class="crc-cert">', '<div class="crc-cert-clear"></div><p class="crc-cert">', 1)  # empty spacer paragraphs break the badge rows
+    # popover script for certification badge tiles
+    site = fp[len(DST):]
+    js = rel(site, "/assets/crc-badges.js")
+    if "crc-badges.js" not in t:
+        t = t.replace("</body>", f'<script src="{js}" defer></script>\n</body>', 1)
     open(fp, "w", encoding="utf-8").write(t)
 print("missing:", sorted(missing))
