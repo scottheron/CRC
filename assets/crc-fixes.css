@@ -2,8 +2,10 @@
 img { max-width: 100%; height: auto; }
 
 /* Slider: inset the slide to the same 50px content edge as the logo and page content */
-#featured .slides > li { box-sizing: border-box; padding: 0 50px; }
-#featured .slides > li .description { width: 400px; }
+@media (min-width: 961px) {
+  #featured .slides > li { box-sizing: border-box; padding: 0 50px; }
+  #featured .slides > li .description { width: 400px; }
+}
 #controllers { text-align: center; }
 #controllers a { float: none !important; display: inline-block; }
 
@@ -17,14 +19,14 @@ img { max-width: 100%; height: auto; }
 #main-area .readmore { position: static !important; float: none !important; display: inline-block; margin-top: 8px; }
 
 /* Team page: uniform 4-column photo grid with equal-height cards */
-body[data-page="who-is-crc/team-crc"] .entry table { display: block; width: 100% !important; height: auto !important; float: none; }
-body[data-page="who-is-crc/team-crc"] .entry tbody { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 10px; }
-body[data-page="who-is-crc/team-crc"] .entry tr { display: contents; }
-body[data-page="who-is-crc/team-crc"] .entry td { display: flex; justify-content: center; width: auto !important; height: auto !important; padding: 0 !important; }
-body[data-page="who-is-crc/team-crc"] .entry td:not(:has(img)) { display: none; }
-body[data-page="who-is-crc/team-crc"] .wp-caption { margin: 0 auto !important; width: 120px !important; }
-body[data-page="who-is-crc/team-crc"] .wp-caption img { width: 100px; height: 150px; object-fit: cover; display: block; margin: 0 auto; }
-body[data-page="who-is-crc/team-crc"] .wp-caption-text { min-height: 3.2em; line-height: 1.3; margin-top: 6px; }
+body[data-page="who-is-crc/team-crc"] .entry table, #service_your_it_department table { display: block; width: 100% !important; height: auto !important; float: none; }
+body[data-page="who-is-crc/team-crc"] .entry tbody, #service_your_it_department tbody { display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); gap: 18px 10px; }
+body[data-page="who-is-crc/team-crc"] .entry tr, #service_your_it_department tr { display: contents; }
+body[data-page="who-is-crc/team-crc"] .entry td, #service_your_it_department td { display: flex; justify-content: center; width: auto !important; height: auto !important; padding: 0 !important; }
+body[data-page="who-is-crc/team-crc"] .entry td:not(:has(img)), #service_your_it_department td:not(:has(img)) { display: none; }
+body[data-page="who-is-crc/team-crc"] .wp-caption, #service_your_it_department .wp-caption { margin: 0 auto !important; width: 120px !important; }
+body[data-page="who-is-crc/team-crc"] .wp-caption img, #service_your_it_department .wp-caption img { width: 100px; height: 150px; object-fit: cover; display: block; margin: 0 auto; }
+body[data-page="who-is-crc/team-crc"] .wp-caption-text, #service_your_it_department .wp-caption-text { min-height: 3.2em; line-height: 1.3; margin-top: 6px; }
 
 /* Services page: three equal columns, top-aligned, bullets inside the column */
 body[data-page="services"] .entry table { table-layout: fixed; width: 100%; }
@@ -37,3 +39,32 @@ body[data-page="services"] .entry td ul { margin-left: 0; padding-left: 1.2em; }
 .entry img.aligncenter { display: block; margin-left: auto; margin-right: auto; }
 body[data-page="services"] .entry td, body[data-page="services"] .entry th { text-align: left !important; padding: 0 10px !important; }
 body[data-page="services"] .entry td p { margin-left: 0 !important; padding-left: 0 !important; }
+
+/* Search box: it collides with the nav (768) and the page title (390), and search can't run on a static copy */
+@media (max-width: 960px) { #searchform, #search-form, #search { display: none !important; } }
+
+/* Phones and small tablets: stack layout tables so nothing runs off the screen */
+@media (max-width: 767px) {
+  body:not([data-page="who-is-crc/team-crc"]) .entry table,
+  body:not([data-page="who-is-crc/team-crc"]) .entry tbody,
+  body:not([data-page="who-is-crc/team-crc"]) .entry tr,
+  body:not([data-page="who-is-crc/team-crc"]) .entry td,
+  #service_contact_us table, #service_contact_us tbody, #service_contact_us tr, #service_contact_us td {
+    display: block; width: auto !important; height: auto !important; float: none !important; max-width: 100%;
+  }
+  .entry td:empty, #service_contact_us td:empty { display: none; }
+  .entry iframe, #service_contact_us iframe { max-width: 100%; }
+}
+
+/* Phones: the theme hides the home tabs and stacks all four panels (about 5,400px tall).
+   Keep the tabs as a 2x2 button grid and show one panel at a time. */
+@media (max-width: 479px) {
+  body[data-page="home"] ul#main-tabs { display: grid !important; grid-template-columns: 1fr 1fr; gap: 6px; position: static; top: auto; margin: 60px 0 10px; padding: 0; }
+  body[data-page="home"] ul#main-tabs li { float: none; width: auto; margin: 0; background: #e4e4e4 !important; border-radius: 4px; }
+  body[data-page="home"] ul#main-tabs li.ui-state-active { background: #fff !important; box-shadow: 0 0 0 1px #ccc inset; }
+  body[data-page="home"] ul#main-tabs li a { display: block; width: auto; height: auto; padding: 10px 6px; text-align: center; }
+  body[data-page="home"] ul#main-tabs strong { font-size: 15px; }
+  body[data-page="home"] ul#main-tabs span { font-size: 12px; }
+  body[data-page="home"] #services { margin-top: 0; }
+  body[data-page="home"] .tab-slide[style*="display: none"] { display: none !important; }
+}

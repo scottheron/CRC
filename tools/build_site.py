@@ -6,7 +6,7 @@ DST = "/workspace/crc"
 UA = "Mozilla/5.0"
 
 for name in os.listdir(DST):
-    if name not in (".git", "README.md", "assets"):
+    if name not in (".git", "README.md", "assets", "tools"):
         p = os.path.join(DST, name); shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
 for name in os.listdir(SRC):
     s, d = os.path.join(SRC, name), os.path.join(DST, name)
@@ -40,6 +40,7 @@ STRIP = [
     r"<script[^>]*wp-emoji[^>]*></script>\s*",
     r"<style[^>]*id=['\"]wp-emoji-styles[^>]*>.*?</style>\s*",
     r"<figure class=\"wp-block-image[^\"]*\"><img[^>]+src=\"blob:[^\"]*\"[^>]*/?></figure>\s*",
+    r"(?:<a[^>]*>)?<img[^>]+vault-crypt\.jpg[^>]*/?>(?:</a>)?\s*",
     r"<!--\[if[^\]]*IE[^\]]*\]>.*?<!\[endif\]-->\s*",
 ]
 
@@ -67,4 +68,11 @@ for root, _, files in os.walk(DST):
             t = t.replace("</head>", f'<link rel="stylesheet" href="{css}" />\n</head>', 1)
             t = re.sub(r"<body([^>]*)>", lambda m: f'<body{m.group(1)} data-page="{site.strip("/").replace("/index.html","") or "home"}">'.replace('data-page="index.html"','data-page="home"'), t, count=1)
         open(fp, "w", encoding="utf-8").write(t)
+# Home page lacks the company footer block the inner pages have: copy it over
+inner = open(os.path.join(DST, "contact-us/index.html"), encoding="utf-8").read()
+m = re.search(r'\s*<div id="footer-widgets">.*?<!-- end #footer-widgets -->', inner, re.S)
+home_fp = os.path.join(DST, "index.html"); home = open(home_fp, encoding="utf-8").read()
+if m and 'id="footer-widgets"' not in home:
+    home = home.replace('<div id="footer">', m.group(0).strip() + '\n\t\t<div id="footer">', 1)
+    open(home_fp, "w", encoding="utf-8").write(home)
 print("missing:", sorted(missing))
