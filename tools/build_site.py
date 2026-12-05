@@ -68,6 +68,24 @@ for root, _, files in os.walk(DST):
             t = t.replace("</head>", f'<link rel="stylesheet" href="{css}" />\n</head>', 1)
             t = re.sub(r"<body([^>]*)>", lambda m: f'<body{m.group(1)} data-page="{site.strip("/").replace("/index.html","") or "home"}">'.replace('data-page="index.html"','data-page="home"'), t, count=1)
         open(fp, "w", encoding="utf-8").write(t)
+# Team captions: split "Name Title" into a name line and a title line
+def split_caption(m):
+    txt = re.sub(r"<br ?/?>", " ", m.group(2)); txt = re.sub(r"\s+", " ", txt).strip()
+    toks = txt.split(" ")
+    n = 2 if len(toks) > 1 and (toks[1].endswith(".") or toks[:2] == ["James", "Cosgrove"]) else 1
+    name, role = " ".join(toks[:n]), " ".join(toks[n:])
+    return f'{m.group(1)}<span class="crc-name">{name}</span><span class="crc-role">{role}</span></p>'
+for f in ("index.html", "who-is-crc/team-crc/index.html"):
+    fp = os.path.join(DST, f); t = open(fp, encoding="utf-8").read()
+    t = re.sub(r'(<p id="caption-attachment-\d+" class="wp-caption-text">)(.*?)</p>', split_caption, t, flags=re.S)
+    open(fp, "w", encoding="utf-8").write(t)
+
+# Dead link (404 on the live site too): keep the text, drop the link
+fp = os.path.join(DST, "2014/08/29/crc-technologies-announces-partnership/index.html")
+t = open(fp, encoding="utf-8").read()
+t = re.sub(r'<a [^>]*href="http://www\.crctechs\.com/services/authair/"[^>]*>(.*?)</a>', r"\1", t, flags=re.S)
+open(fp, "w", encoding="utf-8").write(t)
+
 # Home page lacks the company footer block the inner pages have: copy it over
 inner = open(os.path.join(DST, "contact-us/index.html"), encoding="utf-8").read()
 m = re.search(r'\s*<div id="footer-widgets">.*?<!-- end #footer-widgets -->', inner, re.S)
