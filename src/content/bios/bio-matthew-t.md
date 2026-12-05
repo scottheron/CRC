@@ -8,4 +8,7 @@ He comes with formal training as a network administrator with experience in acco
 
 When he’s not serving CRC’s fine clients, Matthew helps his wife run her business selling her handmade pottery.
 
-[<img src="/images/content/A+_Certified.jpg" alt="A+_Certified" width="169" height="129" class="alignleft">](/images/content/A+_Certified.jpg)
+<h3 class="cert-heading">Certifications</h3>
+<div class="cert-badges" data-testid="cert-badges">
+  <a class="cert-badge" data-testid="cert-badge" href="/images/content/A+_Certified.jpg"><img src="/images/content/A+_Certified.jpg" alt="CompTIA A+ Certified" loading="lazy"></a>
+</div>

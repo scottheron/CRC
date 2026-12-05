@@ -8,18 +8,14 @@ Mike is responsible for our cybersecurity speaking speaker programs. Please cont
 
 In his free time, Mike is an active cyclist, travel enthusiast, and dog park walker. Feel free to ask Mike about the best bike rides in the Puget Sound!
 
-<img src="/images/content/MCTS_2013rgb_1078_1079_1309.jpg" alt="MCTS_2013(rgb)_1078_1079_1309" width="130" height="203" class="alignleft">
-
-<img src="/images/content/MCITP_2013rgb_1084.jpg" alt="MCITP_2013(rgb)_1084" width="130" height="110" class="alignleft">
-
-<img src="/images/content/ccna_routerswitching_med.jpg" alt="ccna_routerswitching_med" width="150" height="150" class="alignleft">
-
-<img src="/images/content/Network+Certified-300x134.jpg" alt="Network+Certified" width="240" height="107" class="alignleft">
-
-[<img src="/images/content/Security+_Certified-300x123.jpg" alt="Security+_Certified" width="224" height="92" class="alignleft">](/images/content/Security+_Certified.jpg)
-
-[<img src="/images/content/A+_Certified.jpg" alt="A+_Certified" width="134" height="103" class="alignleft">](/images/content/A+_Certified.jpg)
-
-[<img src="/images/content/CED_RNS_Logo_RGB.jpg" alt="Print" width="268" height="75" class="alignleft">](/images/content/CED_RNS_Logo_RGB.jpg)
-
-<img src="/images/content/CEH-logo.jpg" alt="" width="187" height="140" class="alignleft">
+<h3 class="cert-heading">Certifications</h3>
+<div class="cert-badges" data-testid="cert-badges">
+  <a class="cert-badge" data-testid="cert-badge" href="/images/content/MCTS_2013rgb_1078_1079_1309.jpg"><img src="/images/content/MCTS_2013rgb_1078_1079_1309.jpg" alt="Microsoft Certified Technology Specialist (MCTS)" loading="lazy"></a>
+  <a class="cert-badge" data-testid="cert-badge" href="/images/content/MCITP_2013rgb_1084.jpg"><img src="/images/content/MCITP_2013rgb_1084.jpg" alt="Microsoft Certified IT Professional (MCITP)" loading="lazy"></a>
+  <a class="cert-badge" data-testid="cert-badge" href="/images/content/ccna_routerswitching_med.jpg"><img src="/images/content/ccna_routerswitching_med.jpg" alt="Cisco CCNA Routing and Switching" loading="lazy"></a>
+  <a class="cert-badge" data-testid="cert-badge" href="/images/content/Network+Certified.jpg"><img src="/images/content/Network+Certified.jpg" alt="CompTIA Network+ Certified" loading="lazy"></a>
+  <a class="cert-badge" data-testid="cert-badge" href="/images/content/Security+_Certified.jpg"><img src="/images/content/Security+_Certified.jpg" alt="CompTIA Security+ Certified" loading="lazy"></a>
+  <a class="cert-badge" data-testid="cert-badge" href="/images/content/A+_Certified.jpg"><img src="/images/content/A+_Certified.jpg" alt="CompTIA A+ Certified" loading="lazy"></a>
+  <a class="cert-badge" data-testid="cert-badge" href="/images/content/CED_RNS_Logo_RGB.jpg"><img src="/images/content/CED_RNS_Logo_RGB.jpg" alt="CEDIA Residential Networking Specialist" loading="lazy"></a>
+  <a class="cert-badge" data-testid="cert-badge" href="/images/content/CEH-logo.jpg"><img src="/images/content/CEH-logo.jpg" alt="Certified Ethical Hacker (CEH)" loading="lazy"></a>
+</div>
