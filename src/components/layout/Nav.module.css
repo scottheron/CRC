@@ -1,0 +1,94 @@
+.nav {
+  margin-top: 23px;
+  font-weight: bold;
+}
+
+.menu {
+  display: flex;
+}
+
+.item {
+  position: relative;
+  height: 29px;
+  margin-left: 10px;
+  padding-right: 5px;
+}
+
+.link {
+  display: block;
+  padding-left: 5px;
+  font-size: 12px;
+  line-height: 27px;
+  color: var(--color-text);
+  text-shadow: var(--text-glow);
+}
+
+.link:hover {
+  text-decoration: none;
+}
+
+/* Current section: CRC blue text with a thin underline. */
+.current {
+  color: var(--color-brand);
+  box-shadow: inset 0 -2px 0 var(--color-brand);
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 34px;
+  left: 0;
+  z-index: 100;
+  width: 198px;
+  padding: 13px 0 12px;
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  box-shadow: 1px 1px 5px 0 rgba(0, 0, 0, 0.1);
+}
+
+/* invisible bridge so the dropdown stays open while the pointer moves down to it */
+.dropdown::before {
+  content: '';
+  position: absolute;
+  top: -16px;
+  left: 0;
+  right: 0;
+  height: 16px;
+}
+
+.dropdown::after {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 22px;
+  width: 19px;
+  height: 10px;
+  background: url('../../assets/theme/topmenu_arrow.png') no-repeat;
+}
+
+.item:hover .dropdown,
+.item:focus-within .dropdown {
+  display: block;
+}
+
+.dropdown li {
+  padding: 6px 10px;
+}
+
+.dropdown a {
+  display: block;
+  width: 150px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--color-text);
+}
+
+.dropdown a:hover {
+  color: #000;
+  text-decoration: none;
+}
+
+@media (max-width: 767px) {
+  .nav { display: none; }
+}

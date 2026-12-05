@@ -1,0 +1,29 @@
+.button {
+  display: inline-block;
+  height: 29px;
+  margin: 8px 0 25px;
+  padding-right: 15px;
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 27px;
+  color: #fff;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.4);
+  background: url('../../assets/theme/readmore.png') no-repeat right bottom;
+}
+
+.button span {
+  display: block;
+  height: 29px;
+  padding-left: 15px;
+  background: url('../../assets/theme/readmore.png') no-repeat;
+}
+
+.button:hover {
+  color: #f6f6f6;
+  text-decoration: none;
+}
+
+.right {
+  float: right;
+  margin-top: 0;
+}

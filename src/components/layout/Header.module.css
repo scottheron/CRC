@@ -1,0 +1,40 @@
+.header .inner {
+  width: 860px;
+  padding: 37px 0 52px;
+  display: flex;
+  align-items: flex-start;
+}
+
+.home .inner {
+  padding-bottom: 70px;
+}
+
+.logoLink {
+  flex: none;
+  margin-right: 29px;
+}
+
+.logo {
+  display: block;
+}
+
+@media (min-width: 768px) and (max-width: 960px) {
+  .header .inner { width: 748px; }
+}
+
+@media (max-width: 767px) {
+  .header .inner,
+  .home .inner {
+    width: 460px;
+    padding-bottom: 10px;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .logoLink { margin: 0; }
+}
+
+@media (max-width: 479px) {
+  .header .inner,
+  .home .inner { width: auto; }
+}

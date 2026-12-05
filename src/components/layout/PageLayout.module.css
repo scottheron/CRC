@@ -1,0 +1,46 @@
+.columns {
+  display: flex;
+  align-items: stretch;
+  padding-bottom: 40px;
+  /* the sidebar's shaded column and its top fade */
+  background:
+    url('../../assets/theme/content-area-topbg.jpg') no-repeat top right,
+    url('../../assets/theme/content-main-bg.png') repeat-y top right;
+}
+
+.content {
+  flex: none;
+  width: 625px;
+  min-width: 0;
+  margin-right: 60px;
+}
+
+.content img {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (min-width: 768px) and (max-width: 960px) {
+  .columns {
+    background:
+      url('../../assets/theme/sidebar_top_bg.jpg') no-repeat 495px 0,
+      url('../../assets/theme/content-main-bg.png') repeat-y 495px 0;
+  }
+
+  .content {
+    width: 459px;
+    margin-right: 38px;
+  }
+}
+
+@media (max-width: 767px) {
+  .columns {
+    display: block;
+    background: none;
+  }
+
+  .content {
+    width: auto;
+    margin-right: 0;
+  }
+}

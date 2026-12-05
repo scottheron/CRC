@@ -1,0 +1,34 @@
+.card {
+  box-sizing: content-box;
+  width: 120px;
+  padding: 8px;
+  text-align: center;
+  background-color: #f3f3f3;
+  border: 1px solid #ddd;
+}
+
+.photo {
+  display: block;
+  width: 100px;
+  height: 150px;
+  margin: 0 auto;
+  object-fit: cover;
+}
+
+.caption {
+  box-sizing: content-box;
+  min-height: 3.2em;
+  margin-top: 6px;
+  padding: 0 4px 5px;
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.caption span {
+  display: block;
+}
+
+.caption .name {
+  font-weight: bold;
+  color: #444;
+}

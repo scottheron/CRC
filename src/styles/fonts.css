@@ -1,0 +1,16 @@
+/* "Colaborate" display faces from the original Nova theme. */
+@font-face {
+  font-family: 'Colaborate Thin';
+  src: url('../assets/fonts/colaborate-thin.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Colaborate Medium';
+  src: url('../assets/fonts/colaborate-medium.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}

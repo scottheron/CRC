@@ -1,0 +1,28 @@
+.footer {
+  border-top: 1px solid #fff;
+}
+
+.footer :global(.container) {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.copyright {
+  padding: 30px 0;
+  font-size: 12px;
+  color: var(--color-text);
+}
+
+@media (max-width: 767px) {
+  .footer {
+    background: var(--color-panel) url('../../assets/theme/main-area.png') repeat-x top left;
+    border: none;
+  }
+
+  .footer :global(.container) { justify-content: center; }
+  .copyright { text-align: center; }
+}
+
+@media (max-width: 479px) {
+  .footer { background: var(--color-panel); }
+}

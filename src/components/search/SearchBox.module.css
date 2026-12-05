@@ -1,0 +1,44 @@
+.form {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  margin-top: 14px;
+  margin-right: 12px;
+}
+
+.input {
+  width: 218px;
+  height: 49px;
+  padding: 0 30px 2px 17px;
+  font: 12px var(--font-body);
+  color: var(--color-text);
+  background: url('../../assets/theme/search-form.png') no-repeat;
+  border: none;
+  outline: none;
+  appearance: none;
+}
+
+.input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.button {
+  position: absolute;
+  top: 13px;
+  right: 14px;
+  padding: 5px;
+  opacity: 0.6;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.button img {
+  display: block;
+}
+
+/* Hidden on tablets and phones, where it used to cover the menu and page title. */
+@media (max-width: 960px) {
+  .form { display: none; }
+}

@@ -1,0 +1,141 @@
+/*
+ * Global base styles: reset, typography and the shared page container.
+ * Component styles live next to each component as CSS modules.
+ *
+ * Breakpoints (used in every module):
+ *   desktop  >= 961px   960px container
+ *   tablet   768-960px  748px container
+ *   small    480-767px  460px container, mobile menu, no sidebar
+ *   phone    <= 479px   fluid container
+ */
+@import './fonts.css';
+
+:root {
+  --font-body: Helvetica, Arial, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-display: 'Colaborate Thin', Arial, sans-serif;
+  --font-display-bold: 'Colaborate Medium', Arial, sans-serif;
+  --color-text: #555;
+  --color-heading: #808080;
+  --color-strong: #1c1c1c;
+  --color-link: #00b7f3;
+  --color-brand: #1b2a9c;
+  --color-panel: #e9e8e8;
+  --color-panel-border: #cdcccc;
+  --text-glow: 1px 1px 1px #fff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+figure,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-text);
+  text-shadow: var(--text-glow);
+  background: #eff0ef url('../assets/theme/top-bg.png') repeat-x;
+}
+
+a {
+  color: var(--color-link);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  padding-bottom: 5px;
+  color: var(--color-heading);
+  letter-spacing: -1px;
+  line-height: 1em;
+  font-weight: normal;
+}
+
+h1 { font-size: 30px; }
+h2 { font-size: 24px; }
+h3 { font-size: 22px; }
+h4 { font-size: 18px; }
+h5 { font-size: 16px; }
+h6 { font-size: 14px; }
+
+p {
+  padding-bottom: 10px;
+}
+
+strong,
+b {
+  font-weight: bold;
+  color: var(--color-strong);
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* The centered page column every section uses. */
+.container {
+  position: relative;
+  width: 960px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) and (max-width: 960px) {
+  .container { width: 748px; }
+}
+
+@media (max-width: 767px) {
+  .container { width: 460px; }
+}
+
+@media (max-width: 479px) {
+  .container { width: auto; margin: 0 20px; }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

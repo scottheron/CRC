@@ -1,0 +1,22 @@
+.info {
+  margin-bottom: 10px;
+  padding-top: 5px;
+  background: url('../../assets/theme/postinfo-bg.png') no-repeat;
+}
+
+.meta {
+  padding-bottom: 7px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: #b6b6b6;
+  background: url('../../assets/theme/postinfo-bg.png') no-repeat bottom left;
+}
+
+.meta a {
+  color: #686868;
+}
+
+.meta a:hover {
+  color: #000;
+  text-decoration: none;
+}

@@ -1,0 +1,5 @@
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 12px 0;
+}
