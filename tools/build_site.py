@@ -98,6 +98,11 @@ import glob as _glob
 for fp in _glob.glob(os.path.join(DST, "who-is-crc/team-crc/bio-*/index.html")) + _glob.glob(os.path.join(DST, "bio-*/index.html")):
     t = open(fp, encoding="utf-8").read()
     t = re.sub(r'<p>(\s*(?:<a [^>]*>\s*)?<img (?![^>]*width="100" height="150")[^>]*class="[^"]*alignleft[^"]*"[^>]*>\s*(?:</a>\s*)?)</p>', r'<p class="crc-cert">\1</p>', t)
-    t = re.sub(r'\n?<p>&nbsp;</p>', '', t)  # empty spacer paragraphs break the badge rows
+    t = re.sub(r'\n?<p>&nbsp;</p>', '', t)
+    # badges: drop srcset/sizes and WordPress "-300x123" thumbnails so the sharp originals are used
+    def _sharp(m):
+        tag = re.sub(r'\s(?:srcset|sizes)="[^"]*"', '', m.group(0))
+        return re.sub(r'-\d+x\d+(\.(?:jpe?g|png|gif))', r'\1', tag)
+    t = re.sub(r'<p class="crc-cert">.*?</p>', _sharp, t, flags=re.S)  # empty spacer paragraphs break the badge rows
     open(fp, "w", encoding="utf-8").write(t)
 print("missing:", sorted(missing))

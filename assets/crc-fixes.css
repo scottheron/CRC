@@ -134,3 +134,9 @@ body[data-page^="bio-"] .entry p.crc-cert img {
   height: auto;
   object-fit: contain;
 }
+@media (max-width: 479px) {
+  body[data-page^="who-is-crc/team-crc/bio-"] .entry p.crc-cert,
+  body[data-page^="bio-"] .entry p.crc-cert { width: 142px; margin-right: 8px; }
+  body[data-page^="who-is-crc/team-crc/bio-"] .entry p.crc-cert:nth-of-type(2n),
+  body[data-page^="bio-"] .entry p.crc-cert:nth-of-type(2n) { margin-right: 0; }
+}
