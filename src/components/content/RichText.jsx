@@ -2,8 +2,13 @@ import { useNavigate } from 'react-router-dom'
 import styles from './RichText.module.css'
 import CertBadges from './CertBadges'
 import { extractCertBadges } from './certBadges'
+import { stripBase } from '../../lib/url'
 
-const isInternal = (href) => href && href.startsWith('/') && !href.startsWith('//') && !href.startsWith('/images/')
+// href is already base-prefixed (see withBaseHtml); strip the base to get the router path.
+const isInternal = (href) => {
+  if (!href || !href.startsWith('/') || href.startsWith('//')) return false
+  return !stripBase(href).startsWith('/images/')
+}
 
 /**
  * Renders HTML produced from the markdown files in src/content. Clicks on
@@ -22,7 +27,7 @@ export default function RichText({ html, className = '' }) {
     const href = link.getAttribute('href')
     if (isInternal(href)) {
       event.preventDefault()
-      navigate(href)
+      navigate(stripBase(href))
     }
   }
 

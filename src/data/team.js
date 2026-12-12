@@ -1,3 +1,4 @@
+import { withBase } from '../lib/url'
 // The team, in the order shown on the site. Drives the Team page and the
 // home page "Your Own IT Department" tab. bioSlug links to /who-is-crc/team-crc/<bioSlug>.
 const TEAM = [
@@ -179,6 +180,6 @@ const TEAM = [
 
 export const team = TEAM.map((member) => ({
   ...member,
-  photo: "/" + member.photo,
+  photo: withBase("/" + member.photo),
   bioPath: member.bioSlug ? `/who-is-crc/team-crc/${member.bioSlug}` : null,
 }));

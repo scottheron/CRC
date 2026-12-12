@@ -1,4 +1,5 @@
 import { marked } from 'marked'
+import { withBaseHtml } from './url'
 
 marked.setOptions({ gfm: true, breaks: false })
 
@@ -47,6 +48,6 @@ export function loadCollection(modules) {
   return Object.entries(modules).map(([file, raw]) => {
     const { data, body } = parseFrontmatter(raw)
     const id = file.split('/').pop().replace(/\.md$/, '')
-    return { id, ...data, html: renderMarkdown(body) }
+    return { id, ...data, html: withBaseHtml(renderMarkdown(body)) }
   })
 }

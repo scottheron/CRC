@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { slides, SLIDE_INTERVAL_MS } from '../../data/slides'
+import { withBase } from '../../lib/url'
 import styles from './Slider.module.css'
 
 const Parts = ({ parts }) =>
@@ -29,7 +30,7 @@ export default function Slider() {
             >
               <Link to={slide.to} className={styles.image} tabIndex={i === active ? 0 : -1}>
                 <img
-                  src={slide.image}
+                  src={withBase(slide.image)}
                   alt={slide.alt}
                   width="441"
                   height="269"
