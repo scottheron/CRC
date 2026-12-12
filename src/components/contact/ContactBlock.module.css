@@ -112,6 +112,7 @@
 
 @media (max-width: 479px) {
   .details { padding: 4px 14px; }
-  .details li { grid-template-columns: 1fr; gap: 0; }
+  .details li { grid-template-columns: 1fr; gap: 0; padding: 6px 0; }
+  .details a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 0; }
   .remote { padding: 18px; }
 }

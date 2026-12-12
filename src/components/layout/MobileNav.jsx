@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { nav } from '../../data/nav'
 import styles from './MobileNav.module.css'
@@ -7,12 +7,26 @@ import styles from './MobileNav.module.css'
 export default function MobileNav() {
   const { pathname } = useLocation()
   const [openPath, setOpenPath] = useState(null)
+  const toggleRef = useRef(null)
   // the menu closes by itself on navigation because it is tied to the path it was opened on
   const open = openPath === pathname
+
+  useEffect(() => {
+    if (!open) return
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setOpenPath(null)
+        toggleRef.current?.focus()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [open])
 
   return (
     <div className={styles.wrapper}>
       <button
+        ref={toggleRef}
         type="button"
         className={styles.toggle}
         aria-expanded={open}
