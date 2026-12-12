@@ -1,22 +1,19 @@
 .info {
-  margin-bottom: 10px;
-  padding-top: 5px;
-  background: url('../../assets/theme/postinfo-bg.png') no-repeat;
+  margin-bottom: 14px;
 }
 
 .meta {
-  padding-bottom: 7px;
-  font-family: var(--font-serif);
-  font-style: italic;
-  color: #b6b6b6;
-  background: url('../../assets/theme/postinfo-bg.png') no-repeat bottom left;
+  padding-bottom: 0;
+  font-size: 13.5px;
+  color: var(--color-muted);
 }
 
 .meta a {
-  color: #686868;
+  font-weight: 600;
+  color: var(--color-text);
 }
 
 .meta a:hover {
-  color: #000;
+  color: var(--color-accent);
   text-decoration: none;
 }

@@ -1,26 +1,42 @@
 .button {
-  display: inline-block;
-  height: 29px;
-  margin: 8px 0 25px;
-  padding-right: 15px;
-  font-size: 12px;
-  font-weight: bold;
-  line-height: 27px;
+  display: inline-flex;
+  align-items: center;
+  margin: 12px 0 8px;
+  padding: 10px 20px;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 20px;
   color: #fff;
-  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.4);
-  background: url('../../assets/theme/readmore.png') no-repeat right bottom;
+  background: linear-gradient(135deg, var(--color-brand-700), var(--color-accent));
+  border-radius: 999px;
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .button span {
-  display: block;
-  height: 29px;
-  padding-left: 15px;
-  background: url('../../assets/theme/readmore.png') no-repeat;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.button span::first-letter {
+  text-transform: uppercase;
+}
+
+.button span::after {
+  content: '\2192';
+  transition: transform 0.15s ease;
 }
 
 .button:hover {
-  color: #f6f6f6;
+  color: #fff;
   text-decoration: none;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+}
+
+.button:hover span::after {
+  transform: translateX(3px);
 }
 
 .right {

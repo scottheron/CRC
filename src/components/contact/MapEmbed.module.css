@@ -1,7 +1,14 @@
 .map {
   display: block;
   width: 100%;
-  height: 250px;
-  margin: 10px 0 0;
-  border: 0;
+  height: 300px;
+  margin: 20px 0 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  background: #e2e8f0;
+}
+
+@media (max-width: 479px) {
+  .map { height: 240px; }
 }

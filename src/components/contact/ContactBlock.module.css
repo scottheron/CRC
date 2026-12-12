@@ -1,48 +1,117 @@
 .block {
-  margin-bottom: 16px;
-  padding: 0 10px;
+  margin-bottom: 20px;
 }
 
 .row {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   gap: 20px;
-  padding: 10px 0;
-}
-
-.details,
-.remote {
-  font-weight: bold;
-  color: var(--color-strong);
+  align-items: start;
 }
 
 .details {
-  flex: 1;
+  padding: 8px 20px;
+  font-size: 15px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
 }
 
 .details li {
-  line-height: 18px;
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 0;
+  line-height: 1.5;
+  color: var(--color-heading);
+}
+
+.details li + li {
+  border-top: 1px solid var(--color-border);
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--color-muted);
+  padding-top: 1px;
+}
+
+.details a {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.opt {
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.tel {
+  color: var(--color-link);
 }
 
 .remote {
-  width: 34%;
-  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px;
+  color: #cbd5e1;
+  background:
+    radial-gradient(300px 160px at 100% 0%, rgba(37, 99, 235, 0.45), transparent 70%),
+    var(--color-navy);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
 .remoteLabel {
-  color: #f00;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #93c5fd;
 }
 
-/* phone numbers stay plain text on desktop but are tappable on phones */
-.tel {
-  color: inherit;
+.remoteText {
+  font-size: 14.5px;
+  line-height: 1.55;
 }
 
-@media (max-width: 767px) {
-  .row {
-    flex-direction: column;
-    gap: 12px;
-  }
+.remoteButton {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  white-space: nowrap;
+  padding: 10px 18px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--color-accent);
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
 
-  .remote { width: auto; }
-  .tel { color: var(--color-link); }
+.remoteButton::after {
+  content: '\2197';
+}
+
+.remoteButton:hover {
+  color: #fff;
+  background: #1d4ed8;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 960px) {
+  .row { grid-template-columns: 1fr; gap: 14px; }
+}
+
+@media (max-width: 479px) {
+  .details { padding: 4px 14px; }
+  .details li { grid-template-columns: 1fr; gap: 0; }
+  .remote { padding: 18px; }
 }

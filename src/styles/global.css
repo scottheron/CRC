@@ -1,28 +1,53 @@
 /*
- * Global base styles: reset, typography and the shared page container.
+ * Global base styles: tokens, reset, typography and the shared page container.
  * Component styles live next to each component as CSS modules.
  *
  * Breakpoints (used in every module):
- *   desktop  >= 961px   960px container
- *   tablet   768-960px  748px container
- *   small    480-767px  460px container, mobile menu, no sidebar
- *   phone    <= 479px   fluid container
+ *   desktop  >= 961px   1024px max container
+ *   tablet   768-960px  fluid container with sidebar
+ *   small    480-767px  fluid, mobile menu, no sidebar
+ *   phone    <= 479px   fluid, slider hidden
  */
-@import './fonts.css';
+@import '@fontsource-variable/inter';
 
 :root {
-  --font-body: Helvetica, Arial, sans-serif;
-  --font-serif: Georgia, serif;
-  --font-display: 'Colaborate Thin', Arial, sans-serif;
-  --font-display-bold: 'Colaborate Medium', Arial, sans-serif;
-  --color-text: #555;
-  --color-heading: #808080;
-  --color-strong: #1c1c1c;
-  --color-link: #00b7f3;
+  --font-body: 'Inter Variable', Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: var(--font-body);
+  --font-display: var(--font-body);
+  --font-display-bold: var(--font-body);
+
+  --color-navy-950: #0b1120;
+  --color-navy: #0f172a;
   --color-brand: #1b2a9c;
-  --color-panel: #e9e8e8;
-  --color-panel-border: #cdcccc;
-  --text-glow: 1px 1px 1px #fff;
+  --color-brand-700: #1e3a8a;
+  --color-accent: #2563eb;
+  --color-accent-soft: #eff6ff;
+  --color-accent-ring: rgba(37, 99, 235, 0.35);
+
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+
+  --color-heading: #0f172a;
+  --color-text: #334155;
+  --color-muted: #64748b;
+  --color-strong: #0f172a;
+  --color-link: #2563eb;
+
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 10px 30px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.06);
+
+  /* kept for any module that still references them */
+  --color-panel: var(--color-bg);
+  --color-panel-border: var(--color-border);
+  --text-glow: none;
+
+  --header-h: 72px;
 }
 
 *,
@@ -48,22 +73,38 @@ ol {
   padding: 0;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+}
+
 body {
   font-family: var(--font-body);
-  font-size: 13px;
-  line-height: 18px;
+  font-size: 16px;
+  line-height: 1.65;
   color: var(--color-text);
-  text-shadow: var(--text-glow);
-  background: #eff0ef url('../assets/theme/top-bg.png') repeat-x;
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 a {
   color: var(--color-link);
   text-decoration: none;
+  transition: color 0.15s ease;
 }
 
 a:hover {
+  color: var(--color-brand-700);
   text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 img {
@@ -78,27 +119,28 @@ h3,
 h4,
 h5,
 h6 {
-  padding-bottom: 5px;
+  padding-bottom: 0.4em;
   color: var(--color-heading);
-  letter-spacing: -1px;
-  line-height: 1em;
-  font-weight: normal;
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
-h1 { font-size: 30px; }
+h1 { font-size: 34px; letter-spacing: -0.03em; }
 h2 { font-size: 24px; }
-h3 { font-size: 22px; }
+h3 { font-size: 20px; }
 h4 { font-size: 18px; }
 h5 { font-size: 16px; }
-h6 { font-size: 14px; }
+h6 { font-size: 15px; }
 
 p {
-  padding-bottom: 10px;
+  padding-bottom: 14px;
 }
 
 strong,
 b {
-  font-weight: bold;
+  font-weight: 650;
   color: var(--color-strong);
 }
 
@@ -112,23 +154,23 @@ table {
   border-spacing: 0;
 }
 
+::selection {
+  background: #dbeafe;
+  color: var(--color-navy);
+}
+
 /* The centered page column every section uses. */
 .container {
   position: relative;
-  width: 960px;
+  width: min(100% - 48px, 1024px);
   margin: 0 auto;
-}
-
-@media (min-width: 768px) and (max-width: 960px) {
-  .container { width: 748px; }
-}
-
-@media (max-width: 767px) {
-  .container { width: 460px; }
+  padding: 0;
 }
 
 @media (max-width: 479px) {
-  .container { width: auto; margin: 0 20px; }
+  .container { width: calc(100% - 36px); }
+  body { font-size: 15px; }
+  h1 { font-size: 28px; }
 }
 
 .visually-hidden {

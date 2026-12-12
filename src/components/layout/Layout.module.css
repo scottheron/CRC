@@ -1,4 +1,11 @@
 .page {
-  background: url('../../assets/theme/center-highlight.png') no-repeat center top;
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
+  background: var(--color-bg);
+  overflow-x: clip;
+}
+
+.page > main {
+  flex: 1 0 auto;
 }

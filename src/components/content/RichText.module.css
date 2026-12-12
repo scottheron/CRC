@@ -1,28 +1,67 @@
 /* Typography for page and post bodies written in markdown (src/content). */
+.prose {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-text);
+}
+
 .prose :global(h1),
 .prose :global(h2),
 .prose :global(h3),
 .prose :global(h4),
 .prose :global(h5),
 .prose :global(h6) {
-  font-family: var(--font-display);
-  text-shadow: 1px 1px 0 #fff;
+  margin-top: 0.6em;
+  color: var(--color-heading);
+}
+
+.prose :global(h2) { font-size: 22px; }
+.prose :global(h3) { font-size: 19px; }
+
+.prose > :global(*:first-child),
+.prose > div > :global(*:first-child) {
+  margin-top: 0;
 }
 
 .prose :global(ul) {
-  list-style-type: disc;
-  padding: 10px 0 10px 20px;
+  list-style: none;
+  padding: 4px 0 14px;
+}
+
+.prose :global(ul > li) {
+  position: relative;
+  padding: 3px 0 3px 22px;
+}
+
+.prose :global(ul > li)::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 0.82em;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--color-accent);
+  transform: rotate(45deg);
 }
 
 .prose :global(ol) {
   list-style-type: decimal;
-  list-style-position: inside;
-  padding: 10px 0 10px 2px;
+  padding: 4px 0 14px 22px;
+}
+
+.prose :global(ol > li) {
+  padding: 3px 0 3px 4px;
+}
+
+.prose :global(ol > li)::marker {
+  color: var(--color-accent);
+  font-weight: 700;
 }
 
 .prose :global(li) :global(ul),
 .prose :global(li) :global(ol) {
-  padding: 2px 0 2px 20px;
+  padding: 2px 0 2px 4px;
 }
 
 .prose :global(li) > :global(p) {
@@ -30,48 +69,71 @@
 }
 
 .prose :global(blockquote) {
-  margin: 1.5em;
-  padding: 1em;
-  color: #666;
-  font-style: italic;
-  background: #e6e6e6;
-  border: 1px solid #dcdcdc;
+  margin: 20px 0;
+  padding: 16px 20px;
+  color: var(--color-text);
+  font-style: normal;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.prose :global(blockquote p:last-child) {
+  padding-bottom: 0;
+}
+
+.prose :global(hr) {
+  margin: 24px 0;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.prose :global(img) {
+  border-radius: 8px;
 }
 
 .prose :global(img.alignleft) {
   float: left;
-  margin: 4px 18px 10px 0;
+  margin: 6px 22px 12px 0;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
 }
 
 .prose :global(img.alignright) {
   float: right;
-  margin: 4px 0 10px 18px;
+  margin: 6px 0 12px 22px;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
 }
 
 .prose :global(img.aligncenter) {
   display: block;
-  margin: 0 auto 10px;
+  margin: 0 auto 14px;
 }
 
 .prose :global(figure) {
   display: inline-block;
-  max-width: 96%;
-  margin-bottom: 10px;
-  padding: 4px 4px 0;
+  max-width: 100%;
+  margin-bottom: 14px;
+  padding: 8px;
   text-align: center;
-  background-color: #f3f3f3;
-  border: 1px solid #ddd;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
 }
 
 .prose :global(figcaption) {
-  padding: 0 4px 5px;
-  font-size: 11px;
-  line-height: 17px;
+  padding: 6px 4px 2px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-muted);
 }
 
 .prose :global(table) {
   width: 100%;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
   table-layout: fixed;
 }
 
@@ -85,6 +147,11 @@
 .prose :global(iframe) {
   max-width: 100%;
   border: 0;
+  border-radius: var(--radius);
+}
+
+.prose :global(a) {
+  font-weight: 550;
 }
 
 .prose::after {
@@ -102,15 +169,33 @@
     display: block;
     width: auto;
   }
-
   .prose :global(td:empty) {
     display: none;
   }
 }
 
+@media (max-width: 479px) {
+  .prose { font-size: 15px; }
+}
+
 /* Certification heading sits below the bio text; the grid itself is in CertBadges. */
 .prose :global(h3.cert-heading) {
   clear: both;
-  margin-top: 18px;
-  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+  padding-bottom: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.prose :global(h3.cert-heading)::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
 }

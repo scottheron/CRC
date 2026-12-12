@@ -38,6 +38,7 @@ export default function Slider() {
                 <span className={styles.overlay} />
               </Link>
               <div className={styles.description} {...(i === active ? { 'data-testid': 'slide-caption' } : {})}>
+                <p className={styles.eyebrow}>CRC Technologies</p>
                 <h2 className={styles.title}>
                   <Link to={slide.to} tabIndex={i === active ? 0 : -1}>
                     <Parts parts={slide.title} />
@@ -46,6 +47,9 @@ export default function Slider() {
                 <p className={styles.caption}>
                   <Parts parts={slide.caption} />
                 </p>
+                <Link to={slide.to} className={styles.cta} tabIndex={i === active ? 0 : -1}>
+                  Learn more
+                </Link>
               </div>
             </li>
           ))}

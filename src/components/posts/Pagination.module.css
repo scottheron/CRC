@@ -1,5 +1,26 @@
 .pagination {
   display: flex;
   justify-content: space-between;
-  padding: 15px 12px 0;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
+}
+
+.pagination a {
+  display: inline-block;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-heading);
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.pagination a:hover {
+  color: var(--color-accent);
+  border-color: #93c5fd;
+  text-decoration: none;
 }

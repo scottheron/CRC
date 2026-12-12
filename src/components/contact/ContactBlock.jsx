@@ -10,16 +10,21 @@ export default function ContactBlock() {
       <div className={styles.row}>
         <ul className={styles.details} data-testid="contact-details">
           <li>
-            Email: <a href={`mailto:${email}`}>{email}</a>
+            <span className={styles.label}>Email:</span> <a href={`mailto:${email}`}>{email}</a>
           </li>
           {phones.map((phone) => (
             <li key={phone.label}>
-              {phone.label}: <a className={styles.tel} href={telHref(mainNumber)}>{mainNumber}</a> Opt {phone.option}
+              <span className={styles.label}>{phone.label}:</span>{' '}
+              <span>
+                <a className={styles.tel} href={telHref(mainNumber)}>{mainNumber}</a> <span className={styles.opt}>Opt {phone.option}</span>
+              </span>
             </li>
           ))}
-          <li>Fax: {fax}</li>
           <li>
-            Address:{' '}
+            <span className={styles.label}>Fax:</span> <span>{fax}</span>
+          </li>
+          <li>
+            <span className={styles.label}>Address:</span>{' '}
             <a href={mapUrl} target="_blank" rel="noopener noreferrer">
               {formatAddress(address)}
             </a>
@@ -27,9 +32,9 @@ export default function ContactBlock() {
         </ul>
         <p className={styles.remote} data-testid="remote-access">
           <span className={styles.remoteLabel}>Remote Access:</span>
-          <br />
-          <a href={remoteAccessUrl} target="_blank" rel="noopener noreferrer">
-            Click HERE
+          <span className={styles.remoteText}>Let a CRC technician securely connect to your computer.</span>
+          <a className={styles.remoteButton} href={remoteAccessUrl} target="_blank" rel="noopener noreferrer">
+            Connect now
           </a>
         </p>
       </div>

@@ -5,7 +5,7 @@ import styles from './ReadMore.module.css'
 export default function ReadMore({ to, align = 'left', testId }) {
   return (
     <Link to={to} className={`${styles.button} ${align === 'right' ? styles.right : ''}`} data-testid={testId}>
-      <span>read more</span>
+      <span>Read more</span>
     </Link>
   )
 }

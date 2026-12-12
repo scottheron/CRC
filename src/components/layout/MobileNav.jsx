@@ -3,7 +3,7 @@ import { NavLink, useLocation } from 'react-router-dom'
 import { nav } from '../../data/nav'
 import styles from './MobileNav.module.css'
 
-/** The "navigation menu" button and drop-down list shown on small screens. */
+/** The menu button and drop-down drawer shown on small screens. */
 export default function MobileNav() {
   const { pathname } = useLocation()
   const [openPath, setOpenPath] = useState(null)
@@ -16,10 +16,14 @@ export default function MobileNav() {
         type="button"
         className={styles.toggle}
         aria-expanded={open}
+        aria-label="navigation menu"
         data-testid="mobile-menu-toggle"
         onClick={() => setOpenPath(open ? null : pathname)}
       >
-        navigation menu
+        <span className={styles.bars} aria-hidden="true">
+          <span />
+        </span>
+        Menu
       </button>
       {open && (
         <ul className={styles.menu}>

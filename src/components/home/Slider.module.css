@@ -1,26 +1,48 @@
 .featured {
-  margin-bottom: 125px;
+  position: relative;
+  overflow: hidden;
+  padding: 56px 0 84px;
+  color: #e2e8f0;
+  background:
+    radial-gradient(700px 360px at 12% 0%, rgba(37, 99, 235, 0.35), transparent 70%),
+    radial-gradient(600px 320px at 95% 100%, rgba(27, 42, 156, 0.55), transparent 70%),
+    linear-gradient(135deg, #0b1120 0%, #0f172a 45%, #1e3a8a 100%);
+}
+
+/* faint grid texture */
+.featured::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, #000 30%, transparent 100%);
 }
 
 /* all slides share one grid cell and cross-fade */
 .slides {
+  position: relative;
   display: grid;
-  min-height: 332px;
 }
 
 .slide {
   grid-area: 1 / 1;
   display: flex;
-  justify-content: space-between;
   align-items: flex-start;
+  gap: 48px;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.6s ease, visibility 0.6s;
+  transform: translateY(8px);
+  transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s;
 }
 
 .slide.active {
   opacity: 1;
   visibility: visible;
+  transform: none;
 }
 
 .imageRight {
@@ -31,126 +53,177 @@
   position: relative;
   flex: none;
   display: block;
-  padding: 4px;
+  width: 460px;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 48px rgba(2, 6, 23, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.image:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 28px 56px rgba(2, 6, 23, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.2);
 }
 
 .image img {
   display: block;
-  width: 441px;
+  width: 100%;
   height: auto;
 }
 
 .overlay {
-  position: absolute;
-  top: -1px;
-  left: -1px;
-  width: 451px;
-  height: 292px;
-  background: url('../../assets/theme/box-overlay.png') no-repeat;
+  display: none;
 }
 
 .description {
-  width: 466px;
-  padding-top: 23px;
+  flex: 1;
+  min-width: 0;
+  padding-top: 6px;
 }
 
-.imageRight .description {
-  text-align: right;
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #bfdbfe;
+  background: rgba(37, 99, 235, 0.18);
+  border: 1px solid rgba(147, 197, 253, 0.25);
+  border-radius: 999px;
 }
 
-.title,
-.caption {
-  font-family: var(--font-display);
-  text-shadow: 1px 1px 0 #fff;
+.eyebrow::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.25);
 }
 
 .title {
   padding: 0;
-  font-size: 60px;
-  line-height: 50px;
-  color: var(--color-text);
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: #fff;
 }
 
 .title a {
-  color: var(--color-text);
+  color: #fff;
 }
 
 .title a:hover {
+  color: #fff;
   text-decoration: none;
 }
 
-.title span,
-.caption span {
-  font-family: var(--font-display-bold);
+.title span {
+  color: #93c5fd;
 }
 
 .caption {
-  margin-top: 8px;
+  margin-top: 14px;
   padding: 0;
-  font-size: 24px;
-  line-height: 24px;
+  font-size: 19px;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+.caption span {
+  font-weight: 650;
+  color: #fff;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 26px;
+  padding: 11px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-navy);
+  background: #fff;
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(2, 6, 23, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cta::after {
+  content: '\2192';
+  transition: transform 0.15s ease;
+}
+
+.cta:hover {
+  color: var(--color-navy);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.cta:hover::after {
+  transform: translateX(3px);
 }
 
 .controllers {
-  /* the dots hang below a 40px strip, like the original pager */
-  height: 40px;
-  padding-top: 40px;
-  line-height: 15px;
-  text-align: center;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 36px;
 }
 
 .dot,
 .dotActive {
-  display: inline-block;
-  width: 15px;
-  height: 15px;
-  margin: 0 2px;
+  display: block;
+  width: 10px;
+  height: 10px;
   padding: 0;
   border: 0;
-  background: url('../../assets/theme/controller1.png') no-repeat;
+  border-radius: 999px;
+  background: rgba(203, 213, 225, 0.4);
   cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.dot:hover {
+  background: rgba(226, 232, 240, 0.75);
 }
 
 .dotActive {
-  background-image: url('../../assets/theme/controller2.png');
-}
-
-/* Desktop: inset slides to the same 50px edge as the logo and page content. */
-@media (min-width: 961px) {
-  .slide { padding: 0 50px; }
-  .description { width: 400px; }
-  .title { font-size: 52px; }
+  width: 28px;
+  background: #fff;
 }
 
 @media (min-width: 768px) and (max-width: 960px) {
-  .slides { min-height: 257px; }
-  .image img { width: 338px; }
-  .overlay {
-    width: 347px;
-    height: 227px;
-    background-image: url('../../assets/theme/box-overlay_768.png');
-  }
-
-  .description { width: 379px; padding-top: 0; }
-  .title { font-size: 50px; line-height: 48px; }
+  .featured { padding: 44px 0 76px; }
+  .slide { gap: 32px; }
+  .image { width: 340px; }
+  .title { font-size: 36px; }
+  .caption { font-size: 17px; }
+  .cta { margin-top: 18px; }
 }
 
 @media (max-width: 767px) {
-  .slides { min-height: 257px; }
+  .featured { padding: 36px 0 72px; }
   .slide,
   .imageRight { justify-content: center; }
-  .image img { width: 338px; }
-  .overlay {
-    width: 347px;
-    height: 227px;
-    background-image: url('../../assets/theme/box-overlay_768.png');
-  }
-
+  .image { width: min(400px, 100%); }
   .description { display: none; }
+  .controllers { margin-top: 24px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .slide { transition: none; }
+  .slide,
+  .dot,
+  .dotActive { transition: none; }
 }
 
 @media (max-width: 479px) {

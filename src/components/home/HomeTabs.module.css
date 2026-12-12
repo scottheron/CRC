@@ -1,58 +1,85 @@
 .mainArea {
-  background: var(--color-panel) url('../../assets/theme/main-area.png') repeat-x top left;
-  border-bottom: 1px solid var(--color-panel-border);
+  position: relative;
+  padding-bottom: 64px;
 }
 
-/* the tab strip sits on top of the band, overlapping the slider area */
+.services {
+  position: relative;
+  z-index: 1;
+}
+
+/* segmented tab bar that overlaps the bottom edge of the hero */
 .tabs {
-  position: absolute;
-  top: -102px;
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: 1.45fr 1fr 1fr 1fr;
+  gap: 6px;
+  margin-top: -40px;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
 }
 
 .tab {
   display: block;
-  width: 206px;
-  height: 104px;
-  padding: 47px 9px 18px;
+  min-width: 0;
+  padding: 14px 10px;
   font: inherit;
   text-align: center;
-  background: none;
+  background: transparent;
   border: 0;
-  border-radius: 6px 6px 0 0;
+  border-radius: 11px;
   cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.tab:hover {
+  background: #f1f5f9;
 }
 
 .tab strong {
   display: block;
-  font-size: 21px;
-  line-height: 1;
-  letter-spacing: -1px;
-  text-transform: uppercase;
-  color: var(--color-text);
-  text-shadow: var(--text-glow);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--color-navy);
 }
 
 .tab span {
   display: block;
-  font-family: var(--font-display);
-  font-size: 18px;
-  line-height: 14px;
-  letter-spacing: -1px;
-  color: #000;
-  text-shadow: var(--text-glow);
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.activeTab {
-  background: var(--color-panel);
-  box-shadow: 0 -1px 3px rgba(0, 0, 0, 0.08);
+.activeTab,
+.activeTab:hover {
+  background: linear-gradient(135deg, var(--color-brand-700), var(--color-accent));
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.3);
+}
+
+.activeTab strong {
+  color: #fff;
+}
+
+.activeTab span {
+  color: #dbeafe;
 }
 
 .panel {
-  padding: 46px 50px 0;
+  margin-top: 20px;
+  padding: 36px 40px 30px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  animation: panelIn 0.25s ease;
 }
 
 .panel[hidden] {
@@ -60,71 +87,53 @@
 }
 
 .panelTitle {
-  padding-bottom: 12px;
-  font-family: var(--font-display);
-  font-size: 48px;
-  color: var(--color-text);
-  text-shadow: var(--text-glow);
+  padding-bottom: 18px;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--color-heading);
 }
 
-.prose :global(h2) {
-  font-family: var(--font-body);
-  letter-spacing: -1px;
+/* the home tab shows the team at a denser grid than the Team page */
+.panel :global([data-testid='team-grid']) {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+@keyframes panelIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
 }
 
 @media (min-width: 768px) and (max-width: 960px) {
-  .tabs { top: -96px; }
-  .tab {
-    width: 166px;
-    height: 98px;
-    padding: 42px 7px 0;
-  }
-
-  .tab strong { font-size: 18px; }
-  .tab span { font-size: 13px; white-space: nowrap; }
-  .panel { padding: 46px 0 0; }
+  .tab { padding: 12px 8px; }
+  .tab strong { font-size: 14px; }
+  .tab span { font-size: 12.5px; }
+  .panel { padding: 28px 26px 24px; }
+  .panel :global([data-testid='team-grid']) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 @media (max-width: 767px) {
-  .tabs { top: -96px; }
-  .tab {
-    width: 109px;
-    height: 98px;
-    padding: 42px 7px 0;
-  }
-
-  .tab strong { font-size: 15px; }
-  .tab span { font-size: 13px; }
-  .panel { padding: 46px 0 0; }
-  .panelTitle { font-size: 38px; }
-  .mainArea { border-bottom: none; }
+  .tabs { margin-top: -36px; }
+  .tab { padding: 12px 6px; }
+  .tab strong { font-size: 13.5px; }
+  .tab span { font-size: 12px; white-space: normal; }
+  .panel { padding: 26px 22px 20px; }
+  .panelTitle { font-size: 24px; }
+  .panel :global([data-testid='team-grid']) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 /* Phones: the tabs become a 2x2 grid of buttons; one panel shows at a time. */
 @media (max-width: 479px) {
-  .mainArea { background: none; }
-
+  .mainArea { padding-top: 20px; padding-bottom: 40px; }
   .tabs {
-    position: static;
-    display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 6px;
-    margin: 60px 0 10px;
+    margin-top: 0;
   }
+  .tab { padding: 10px 6px; }
+  .panel { margin-top: 14px; padding: 22px 18px 16px; border-radius: var(--radius); }
+  .panel :global([data-testid='team-grid']) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
-  .tab {
-    width: auto;
-    height: auto;
-    padding: 10px 6px;
-    background: #e4e4e4;
-    border-radius: 4px;
-  }
-
-  .activeTab {
-    background: #fff;
-    box-shadow: 0 0 0 1px #ccc inset;
-  }
-
-  .tab span { font-size: 12px; }
-  .panel { padding-top: 46px; }
+@media (prefers-reduced-motion: reduce) {
+  .panel { animation: none; }
 }
