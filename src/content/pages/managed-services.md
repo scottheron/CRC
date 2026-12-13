@@ -8,7 +8,7 @@ We listen to our clients, and based on specific requests we developed the Manage
 What is our Managed Services Plan?
 
 -   Managed Services allows us to provide a higher level of customer service for less
--   **It is CRC taking responsibility for your network**
+-   It is CRC taking responsibility for your network
 -   It is Managing IT costs along with the chaos and complexity of your network
 -   It is adding a level of predictability to your network
 -   It is increasing the reliability of your network
